@@ -115,10 +115,24 @@ containing `_SUCCESS`, `part-*.csv`, and the header row; download the `part-*.cs
 volume. No Tableau workbook or dashboard is included in this repository — uploading the CSVs to
 Tableau Public and building any visualizations is a manual, optional step.
 
-## 7. Local validation (optional)
+## 7. Local validation
 
-The notebooks are Databricks notebooks and require Spark/Databricks to execute end-to-end. For
-a quick static check outside Databricks:
+The notebooks are Databricks notebooks; a Databricks workspace is recommended for production
+use. For an end-to-end local check, they were executed in order on 2026-12-28 with PySpark
+3.5.5, delta-spark 3.2.1 and OpenJDK 17 against the pinned `2026_03` CSVs (catalog/schemas
+redirected to `spark_catalog.bronze/silver/gold` and a local volume path). Results:
+
+| Output | Rows |
+| --- | ---: |
+| `bronze.bronze_job_exposure` | 756 |
+| `silver.silver_job_exposure` | 756 |
+| `gold.gold_industry_exposure` (and `export_industry_exposure` CSV) | 22 |
+| `bronze.bronze_task_penetration` | 17,998 |
+| `silver.silver_task_penetration` | 17,992 |
+| `gold.gold_task_category_penetration` (and `export_task_category` CSV) | 3 |
+| `gold.gold_action_verbs` (and `export_action_verbs` CSV) | 164 |
+
+For a quick static syntax check outside Databricks:
 
 ```sh
 python3 - <<'PY'
