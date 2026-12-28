@@ -1,5 +1,7 @@
-# Core processing engine used in Databricks notebooks
+# Core processing engine used in Databricks notebooks.
+# Databricks Runtime 15.4 LTS or newer provides PySpark >= 3.5 and Delta Lake.
 pyspark>=3.5.0
 
 # Reporting requirement (non-Python dependency):
-# Tableau Public is used by uploading exported Gold-layer CSV files manually.
+# Tableau Public is optional; Gold-layer CSV exports are uploaded manually.
+# See docs/SETUP.md and docs/DATA_SOURCES.md for reproducible setup and data provenance.
